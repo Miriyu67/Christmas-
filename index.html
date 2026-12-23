@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101d35">
+<title>A Little Winter Village</title>
+<style>
+:root{--night:#101d35;--panel:#172b49;--cream:#fff2cf;--gold:#ffd879;--ice:#bdeaff;--pixel:4px}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#29476b 0,#142843 48%,#0b172b 100%);color:var(--cream);font-family:monospace;display:flex;justify-content:center;padding:22px 12px 40px}
+.shell{width:min(100%,900px);text-align:center}
+.kicker{color:#a9d9f2;font-size:12px;letter-spacing:3px;margin:4px 0 10px}
+h1{font-size:clamp(25px,6vw,46px);line-height:1.15;margin:0;color:#ffe7a7;text-shadow:3px 3px #8b563f,5px 5px #081326;letter-spacing:2px}
+.subtitle{font-size:13px;color:#d0e8f5;margin:12px 0 20px}
+.hint{font-size:12px;color:#b8d6e8;margin:0 0 12px}
+.scene-wrap{border:4px solid #d6b878;box-shadow:0 0 0 4px #583f42,0 12px 30px #0008;background:#182e45;padding:7px;image-rendering:pixelated}
+.scene{position:relative;overflow:hidden;aspect-ratio:1.55;background:linear-gradient(#142b4c 0 46%,#31516a 46% 55%,#d6e7e8 55% 100%);isolation:isolate}
+.moon{position:absolute;width:9%;aspect-ratio:1;border-radius:50%;background:#fff1c4;right:12%;top:8%;box-shadow:0 0 25px #fff1c477}
+.stars{position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#b9e6ff 1px,transparent 1.5px);background-size:43px 37px,67px 53px;background-position:5px 3px,20px 17px;opacity:.8}
+.snowfield{position:absolute;inset:48% 0 0;background:linear-gradient(170deg,#e6f3ed,#c4dce0);clip-path:polygon(0 10%,15% 0,30% 12%,49% 2%,67% 12%,84% 0,100% 10%,100% 100%,0 100%);z-index:-1}
+.path{position:absolute;left:38%;bottom:-5%;width:25%;height:55%;background:#c6bba7;clip-path:polygon(35% 0,65% 0,100% 100%,0 100%);opacity:.8}
+.tree{position:absolute;bottom:19%;width:11%;height:35%;filter:drop-shadow(3px 4px 0 #344b4d)}
+.tree:before{content:"";position:absolute;inset:0;background:#28644f;clip-path:polygon(50% 0,88% 35%,72% 35%,100% 67%,68% 67%,85% 100%,15% 100%,32% 67%,0 67%,28% 35%,12% 35%)}
+.tree:after{content:"";position:absolute;left:43%;bottom:-10%;width:16%;height:20%;background:#76513e}
+.tree.one{left:8%;height:30%;width:10%}.tree.two{right:7%;height:39%;width:12%}
+.tree i{position:absolute;z-index:2;width:9px;height:9px;border-radius:50%;background:#ffd66e;left:45%;top:42%;box-shadow:14px 18px #f49c8d,-10px 34px #8bd5e7}
+.house{position:absolute;left:34%;bottom:34%;width:31%;height:35%;background:#9b6650;border:4px solid #654638;box-shadow:inset 0 -12px #80513f}
+.roof{position:absolute;left:-9%;top:-34%;width:118%;height:43%;background:#a8d3df;clip-path:polygon(50% 0,100% 100%,0 100%);filter:drop-shadow(0 4px #536f80)}
+.roof:after{content:"";position:absolute;inset:0;background:#f4f0db;clip-path:polygon(50% 0,100% 100%,89% 100%,50% 19%,11% 100%,0 100%)}
+.window{position:absolute;top:22%;width:19%;height:27%;background:#ffd982;border:4px solid #67483b;box-shadow:0 0 12px #ffd98299}
+.window.left{left:13%}.window.right{right:13%}
+.door{position:absolute;bottom:0;left:40%;width:22%;height:48%;background:#593e3b;border:3px solid #4b3635}
+.door:after{content:"";position:absolute;right:5px;top:50%;width:4px;height:4px;background:#ffd879}
+.sign{position:absolute;left:0;right:0;top:4%;font-size:clamp(7px,1.5vw,12px);color:#ffe9b5;text-shadow:1px 2px #25364c}
+.postbox{position:absolute;left:72%;bottom:28%;width:8%;height:13%;background:#b94e4e;border:3px solid #773e43;box-shadow:inset 0 -6px #8d4245}
+.postbox:before{content:"";position:absolute;left:-18%;top:-25%;width:130%;height:30%;background:#d8796c;border:2px solid #773e43}
+.lamp{position:absolute;left:22%;bottom:36%;width:4px;height:28%;background:#594c4b}
+.lamp:before{content:"";position:absolute;left:-8px;top:-9px;width:20px;height:20px;background:#ffe08a;border:3px solid #654b47;box-shadow:0 0 18px #ffdc80}
+.snowman{position:absolute;right:23%;bottom:18%;width:7%;height:18%;border-radius:50% 50% 42% 42%;background:#f7ffff;border:2px solid #a9cbd1;box-shadow:0 -18px 0 -3px #f7ffff}
+.snowman:before{content:"";position:absolute;left:40%;top:-22px;width:18px;height:7px;background:#33435a;box-shadow:3px -7px 0 -2px #33435a}
+.snowman:after{content:"";position:absolute;left:46%;top:-12px;width:4px;height:4px;background:#d78355;box-shadow:8px 9px 0 -1px #33435a,-2px 9px 0 -1px #33435a}
+.hotspot{position:absolute;z-index:5;border:0;background:transparent;cursor:pointer;border-radius:8px;touch-action:manipulation}
+.hotspot:focus-visible{outline:3px dashed #ffe28b;outline-offset:3px}
+.hotspot.house-hit{left:30%;top:20%;width:39%;height:49%}
+.hotspot.mail-hit{left:68%;top:56%;width:17%;height:25%}
+.hotspot.tree-hit{left:4%;top:49%;width:17%;height:39%}
+.hotspot.snow-hit{right:17%;bottom:8%;width:17%;height:26%}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:15px 0}
+.legend span{font-size:11px;color:#d4e8ef;border:1px solid #58738a;padding:7px 9px;background:#172b49}
+.panel{margin:14px auto 0;max-width:650px;background:#172b49;border:3px solid #d6b878;box-shadow:0 0 0 3px #583f42;padding:16px;text-align:left}
+.panel h2{font-size:17px;color:#ffe4a1;margin:0 0 9px}
+.panel p{font-size:13px;line-height:1.65;color:#e0edf0;margin:0}
+.close{margin-top:12px;border:2px solid #ffe1a0;background:#354d65;color:#fff1cf;padding:8px 14px;font:inherit;font-size:12px;cursor:pointer}
+.footer{font-size:10px;color:#8eacc1;margin-top:22px}
+.snowflake{position:absolute;z-index:4;top:-10px;color:#fff;font-size:12px;animation:fall linear infinite;pointer-events:none;text-shadow:0 0 5px white}
+@keyframes fall{to{transform:translateY(115vh) translateX(20px)}}
+@media(max-width:520px){body{padding:17px 9px 28px}.scene-wrap{padding:4px;border-width:3px}.subtitle{font-size:12px}.panel{padding:13px}.legend{gap:5px}.legend span{font-size:10px;padding:6px}}
+</style>
+</head>
+<body>
+<main class="shell">
+  <div class="kicker">A SMALL CHRISTMAS ADVENTURE</div>
+  <h1>A LITTLE<br>WINTER VILLAGE</h1>
+  <p class="subtitle">A tiny place full of warm lights, snow and little surprises.</p>
+  <p class="hint">✦ Нажимай на места деревушки — здесь спрятаны маленькие сюрпризы ✦</p>
+  <div class="scene-wrap">
+    <div class="scene" id="scene" aria-label="Заснеженная зимняя деревушка">
+      <div class="stars"></div><div class="moon"></div><div class="snowfield"></div><div class="path"></div>
+      <div class="sign">WELCOME TO OUR LITTLE VILLAGE</div>
+      <div class="tree one"><i></i></div><div class="tree two"><i></i></div>
+      <div class="house"><div class="roof"></div><div class="window left"></div><div class="window right"></div><div class="door"></div></div>
+      <div class="postbox"></div><div class="lamp"></div><div class="snowman"></div>
+      <button class="hotspot house-hit" aria-label="Открыть домик" data-place="house"></button>
+      <button class="hotspot mail-hit" aria-label="Открыть почтовый ящик" data-place="mail"></button>
+      <button class="hotspot tree-hit" aria-label="Посмотреть ёлку" data-place="tree"></button>
+      <button class="hotspot snow-hit" aria-label="Поговорить со снеговиком" data-place="snow"></button>
+    </div>
+  </div>
+  <div class="legend"><span>🏠 Домик</span><span>📮 Почта</span><span>🎄 Ёлка</span><span>⛄ Снеговик</span></div>
+  <section class="panel" id="dialog" aria-live="polite">
+    <h2 id="dialog-title">Добро пожаловать!</h2>
+    <p id="dialog-text">Ты оказался в маленькой зимней деревушке. Осмотрись вокруг и нажми на любой объект. Это только начало нашего приключения.</p>
+  </section>
+  <div class="footer">MADE WITH A LITTLE WINTER MAGIC · 2026</div>
+</main>
+<script>
+const messages = {
+ house: ["🏠 Тёплый домик", "За окном тихо падает снег, а внутри горит свет. Здесь можно укрыться от холода, налить себе какао и вспомнить самые уютные моменты уходящего года."],
+ mail: ["📮 Почта доставлена!", "В почтовом ящике лежит первое письмо: «Пусть в новом году у тебя будет больше поводов улыбаться, больше приятных неожиданностей и людей, рядом с которыми спокойно и хорошо. С праздником!»"],
+ tree: ["🎄 Ёлка засияла!", "Одна за другой загораются маленькие огоньки. Загадай желание — пусть у нового года будет побольше добрых историй, смешных моментов и маленьких чудес."],
+ snow: ["⛄ Снеговик говорит:", "«Я вообще-то собирался стать великим снежным скульптором, но пока у меня получается только стоять и быть красивым. С Новым годом!»"]
+};
+document.querySelectorAll(".hotspot").forEach(button => {
+  button.addEventListener("click", () => {
+    const [title, text] = messages[button.dataset.place];
+    document.getElementById("dialog-title").textContent = title;
+    document.getElementById("dialog-text").textContent = text;
+  });
+});
+const scene = document.getElementById("scene");
+for(let i=0;i<18;i++){
+  const flake=document.createElement("span");
+  flake.className="snowflake"; flake.textContent="✦";
+  flake.style.left=(Math.random()*100)+"%";
+  flake.style.animationDuration=(5+Math.random()*8)+"s";
+  flake.style.animationDelay=(-Math.random()*12)+"s";
+  flake.style.opacity=(.35+Math.random()*.6);
+  scene.appendChild(flake);
+}
+</script>
+</body>
+</html>
